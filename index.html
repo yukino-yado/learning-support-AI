@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>学習サポートAI 原型</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">AI</div>
+        <div>
+          <h1>学習サポートAI</h1>
+          <p>考え方から一緒に整理する先生</p>
+        </div>
+      </div>
+
+      <section class="panel">
+        <h2>教科</h2>
+        <div class="subject-grid">
+          <button class="subject-btn active" data-subject="auto">自動判定</button>
+          <button class="subject-btn" data-subject="math">算数・数学</button>
+          <button class="subject-btn" data-subject="english">英語</button>
+          <button class="subject-btn" data-subject="japanese">国語</button>
+          <button class="subject-btn" data-subject="science">理科</button>
+          <button class="subject-btn" data-subject="social">社会</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>モード</h2>
+        <div class="mode-list">
+          <label><input type="radio" name="mode" value="explain" checked /> 単元を説明してほしい</label>
+          <label><input type="radio" name="mode" value="hint" /> 解き方がわからない</label>
+          <label><input type="radio" name="mode" value="check" /> 答え・途中式を見てほしい</label>
+        </div>
+      </section>
+
+      <section class="panel memo">
+        <h2>先生のルール</h2>
+        <p>すぐ答えを出さず、まず考え方・ヒント・整理を優先します。</p>
+      </section>
+    </aside>
+
+    <main class="chat-area">
+      <header class="chat-header">
+        <div>
+          <h2 id="currentSubject">自動判定モード</h2>
+          <p id="currentMode">単元を説明してほしい</p>
+        </div>
+        <button id="clearBtn" class="ghost-btn">会話をリセット</button>
+      </header>
+
+      <section id="chatLog" class="chat-log">
+        <div class="message ai">
+          <div class="avatar">先</div>
+          <div class="bubble">
+            <p>こんにちは。質問を送ってください。</p>
+            <p>文字だけでも、問題の写真＋「どこがわからないか」でも大丈夫です。</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="composer">
+        <div id="previewArea" class="preview-area hidden">
+          <img id="imagePreview" alt="添付画像プレビュー" />
+          <button id="removeImageBtn" class="remove-image">×</button>
+        </div>
+
+        <div class="input-row">
+          <label class="attach-btn" for="imageInput">＋</label>
+          <input id="imageInput" type="file" accept="image/*" hidden />
+          <textarea id="userInput" rows="1" placeholder="例：分数のわり算がわからない / この途中式見て"></textarea>
+          <button id="sendBtn">送信</button>
+        </div>
+
+        <p class="notice">※これは原型です。現在はAI API未接続のため、返答は仮生成です。</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
