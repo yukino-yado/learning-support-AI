@@ -1,4 +1,4 @@
-const WORKER_URL = "https://learning-support-ai-worker.0218yuki-m.workers.dev/";
+const WORKER_URL = "https://learning-support-ai-woker.0218yuki-m.workers.dev/";
 
 const chatLog = document.getElementById("chatLog");
 const userInput = document.getElementById("userInput");
